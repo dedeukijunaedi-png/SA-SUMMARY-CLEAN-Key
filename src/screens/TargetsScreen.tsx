@@ -99,11 +99,11 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
         <Card className="p-4 flex flex-col gap-3 border-teal-500/30">
           <div className="pb-2 border-b border-slate-100 dark:border-[#282A3A]">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#00A3A6]" />
+            <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#007F82]" />
               Target Akademi (Dues & Private Dipisah)
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Target per SA otomatis dihitung dari total target dibagi {count} anggota ber-target.
             </p>
           </div>
@@ -118,7 +118,7 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               }}
               testID="target-dues"
             />
-            <div className="flex items-center justify-between text-xs font-bold text-[#00A3A6] dark:text-[#38D9D9] px-1 pt-1">
+            <div className="flex items-center justify-between text-xs font-bold text-[#007F82] dark:text-[#38D9D9] px-1 pt-1">
               <span>Target Dues per SA:</span>
               <span>{formatRupiah(personalDues)} / SA</span>
             </div>
@@ -143,11 +143,11 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <div className="p-3 rounded-xl bg-slate-100 dark:bg-[#1E202B] border border-slate-200 dark:border-slate-800 flex flex-col gap-1 text-xs">
             <div className="flex items-center justify-between text-slate-700 dark:text-slate-200">
               <span className="font-semibold">Total Target Akademi:</span>
-              <span className="font-black text-slate-900 dark:text-white text-sm">
+              <span className="font-bold text-slate-900 dark:text-white text-sm">
                 {formatRupiah(dues + priv)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-[11px]">
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
               <span>Total Target per SA (Dues + Priv):</span>
               <span className="font-bold text-slate-800 dark:text-slate-300">
                 {formatRupiah(personalTotal)} / SA
@@ -165,7 +165,7 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
         <SectionTitle
           action={
-            <span className="text-[11px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+            <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
               {selectedProductIds.length}/2 Dipilih
             </span>
           }
@@ -175,7 +175,7 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
         <Card className="p-3.5 flex flex-col gap-2.5 border-[#00A3A6]/30">
           <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-            <Package size={16} weight="bold" className="text-[#00A3A6] dark:text-[#38D9D9]" />
+            <Package size={16} weight="bold" className="text-[#007F82] dark:text-[#38D9D9]" />
             <span>Pilih 1 atau 2 produk terdaftar untuk menghitung estimasi target unit:</span>
           </div>
 
@@ -203,20 +203,20 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 >
                   <div className="flex items-center gap-2.5">
                     {isSelected ? (
-                      <CheckSquare size={18} weight="fill" className="text-[#00A3A6] dark:text-[#38D9D9] shrink-0" />
+                      <CheckSquare size={18} weight="fill" className="text-[#007F82] dark:text-[#38D9D9] shrink-0" />
                     ) : (
-                      <Square size={18} weight="regular" className="text-slate-400 shrink-0" />
+                      <Square size={18} weight="regular" className="text-slate-500 dark:text-slate-400 shrink-0" />
                     )}
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-white leading-tight">{p.name}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {p.type} · {formatRupiah(p.price)}
                       </p>
                     </div>
                   </div>
 
                   {isSelected && (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-[#00A3A6] text-white shrink-0">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-[#007F82] text-white shrink-0">
                       Produk #{selectionIndex + 1}
                     </span>
                   )}
@@ -262,8 +262,8 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         {unitDetails.unitOptions.length > 0 && dues > 0 && (
           <Card className="p-3.5 bg-slate-50 dark:bg-[#161722] border-slate-200 dark:border-[#282A3A]">
             <div className="flex items-center gap-1.5 mb-2">
-              <Sparkle size={15} weight="fill" className="text-[#00A3A6]" />
-              <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+              <Sparkle size={15} weight="fill" className="text-[#007F82] dark:text-[#38D9D9]" />
+              <span className="text-xs font-bold text-slate-900 dark:text-white">
                 Simulasi Unit per Produk Terpilih
               </span>
             </div>
@@ -273,13 +273,13 @@ export const TargetsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                   <span className="text-slate-600 dark:text-slate-300 font-medium">
                     Jika 100% {opt.product.name} ({formatRupiah(opt.product.price)}):
                   </span>
-                  <span className="font-black text-slate-900 dark:text-white">
+                  <span className="font-bold text-slate-900 dark:text-white">
                     {formatInt(opt.units)} unit
                   </span>
                 </div>
               ))}
               {unitDetails.unitOptions.length === 2 && (
-                <div className="flex justify-between items-center text-xs pt-1 font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                <div className="flex justify-between items-center text-xs pt-1 font-bold text-[#007F82] dark:text-[#38D9D9]">
                   <span>Rata-Rata Kombinasi 2 Produk:</span>
                   <span>{formatInt(unitDetails.totalTargetUnit)} unit</span>
                 </div>

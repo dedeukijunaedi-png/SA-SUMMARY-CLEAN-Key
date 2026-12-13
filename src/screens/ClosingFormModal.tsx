@@ -178,14 +178,14 @@ export const ClosingFormModal: React.FC<ClosingFormModalProps> = ({
         />
 
         <div className="flex items-center justify-between mt-2">
-          <span className="text-xs font-bold uppercase text-slate-500 tracking-wider">
+          <span className="text-xs font-bold text-slate-500">
             Item Closing ({items.length})
           </span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={addDues}
-              className="min-h-[44px] text-xs font-bold px-3 py-1.5 rounded-lg bg-[#00A3A6]/15 text-[#00A3A6] dark:text-[#38D9D9] border border-[#00A3A6]/30 hover:opacity-80 transition-opacity flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] text-xs font-bold px-3 py-1.5 rounded-lg bg-[#00A3A6]/15 text-[#007F82] dark:text-[#38D9D9] border border-[#00A3A6]/30 hover:opacity-80 transition-opacity flex items-center gap-1 cursor-pointer"
             >
               <Plus size={12} weight="bold" /> + Dues
             </button>
@@ -200,14 +200,14 @@ export const ClosingFormModal: React.FC<ClosingFormModalProps> = ({
         </div>
 
         {items.length === 0 ? (
-          <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-6 text-center text-xs text-slate-400">
+          <div className="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-6 text-center text-xs text-slate-500 dark:text-slate-400">
             Belum ada item closing. Tekan tombol <b>+ Dues</b> atau <b>+ Private</b> di atas.
           </div>
         ) : (
           items.map((it, idx) => (
             <Card key={it.key} testID={`item-${idx}`} className="p-3 bg-slate-50/60 dark:bg-[#1A1B25]/60 border-slate-200 dark:border-[#282A3A]">
               <div className="flex items-center justify-between mb-2 pb-1 border-b border-slate-200 dark:border-[#282A3A]">
-                <span className="text-xs font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                   {it.kind === "DUES" ? "Membership Dues" : "🎯 Private Training"}
                 </span>
                 <button
@@ -284,7 +284,7 @@ export const ClosingFormModal: React.FC<ClosingFormModalProps> = ({
                 <span className="text-slate-600 dark:text-slate-400">
                   Gross: {formatRupiah(it.unit_price * it.quantity)}
                 </span>
-                <span className="text-[#00A3A6] dark:text-[#38D9D9] font-bold">
+                <span className="text-[#007F82] dark:text-[#38D9D9] font-bold">
                   Ach: {formatRupiah(Math.round(it.unit_price * it.quantity * STATUS_PCT[it.status]))}
                 </span>
               </div>
@@ -299,7 +299,7 @@ export const ClosingFormModal: React.FC<ClosingFormModalProps> = ({
           </div>
           <div>
             <span className="text-slate-500 dark:text-slate-400">Achievement:</span>{" "}
-            <span className="text-[#00A3A6] dark:text-[#38D9D9] font-black">{formatRupiah(totalAch)}</span>
+            <span className="text-[#007F82] dark:text-[#38D9D9] font-bold">{formatRupiah(totalAch)}</span>
           </div>
         </div>
 

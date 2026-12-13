@@ -21,7 +21,7 @@ export const ProgressBar: React.FC<{
             ? barClassName
             : accent
             ? "bg-[#FF6B35]"
-            : "bg-[#00A3A6] shadow-xs shadow-[#00A3A6]/20"
+            : "bg-[#007F82] dark:bg-[#00A3A6]"
         }`}
         style={{ width: `${clamp}%` }}
       />
@@ -72,13 +72,13 @@ export const StatCard: React.FC<{
   return (
     <div
       data-testid={testID}
-      className={`bg-white dark:bg-[#161722] rounded-2xl border border-slate-200 dark:border-[#282A3A] p-4 flex flex-col justify-between shadow-xs transition-all hover:border-[#00A3A6]/40 ${className}`}
+      className={`bg-white dark:bg-[#161722] rounded-xl border border-slate-200 dark:border-[#282A3A] p-4 flex flex-col justify-between transition-all hover:border-[#00A3A6]/40 ${className}`}
     >
       <div>
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
+        <p className="text-xs text-slate-600 dark:text-slate-400">{label}</p>
         <p
-          className={`text-lg font-black mt-1 tracking-tight ${
-            accent ? "text-[#00A3A6] dark:text-[#38D9D9]" : "text-slate-900 dark:text-white"
+          className={`text-xl font-bold mt-1 tracking-tight ${
+            accent ? "text-[#007F82] dark:text-[#38D9D9]" : "text-slate-900 dark:text-white"
           }`}
         >
           {value}
@@ -100,9 +100,8 @@ export const SectionTitle: React.FC<{
   action?: React.ReactNode;
 }> = ({ children, className = "", action }) => {
   return (
-    <div className={`flex items-center justify-between mb-2 mt-4 px-1 ${className}`}>
-      <h3 className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#00A3A6] inline-block" />
+    <div className={`flex items-center justify-between mb-2 mt-5 px-1 ${className}`}>
+      <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
         {children}
       </h3>
       {action && <div>{action}</div>}
@@ -142,9 +141,9 @@ export const EmptyState: React.FC<{
 }> = ({ title, message, icon, action, className = "" }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center py-12 px-4 text-center rounded-2xl bg-white/50 dark:bg-[#161722]/50 border border-dashed border-slate-200 dark:border-[#282A3A] ${className}`}
+      className={`flex flex-col items-center justify-center py-12 px-4 text-center rounded-xl bg-white/50 dark:bg-[#161722]/50 border border-dashed border-slate-200 dark:border-[#282A3A] ${className}`}
     >
-      {icon && <div className="mb-3 text-[#00A3A6] dark:text-[#38D9D9]">{icon}</div>}
+      {icon && <div className="mb-3 text-[#007F82] dark:text-[#38D9D9]">{icon}</div>}
       <h4 className="text-base font-bold text-slate-900 dark:text-white">{title}</h4>
       {message && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">{message}</p>}
       {action && <div className="mt-4">{action}</div>}

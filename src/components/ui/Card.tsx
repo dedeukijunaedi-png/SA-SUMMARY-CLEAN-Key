@@ -25,7 +25,7 @@ export const Card: React.FC<CardProps> = ({ children, className = "", onClick, t
             }
           : undefined
       }
-      className={`bg-white dark:bg-[#161722] rounded-2xl border border-slate-200 dark:border-[#282A3A] p-4 shadow-xs transition-all ${
+      className={`bg-white dark:bg-[#161722] rounded-xl border border-slate-200 dark:border-[#282A3A] p-4 transition-all ${
         isClickable ? "cursor-pointer hover:border-[#00A3A6]/40 active:scale-[0.99]" : ""
       } ${className}`}
     >

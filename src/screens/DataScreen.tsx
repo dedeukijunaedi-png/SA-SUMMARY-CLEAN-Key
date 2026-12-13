@@ -114,7 +114,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
       <main className="max-w-md mx-auto w-full px-4 pt-3 flex flex-col gap-3">
         <Card testID="export-card" className="p-4 flex flex-col gap-2 border-[#00A3A6]/30">
-          <div className="flex items-center gap-2 text-[#00A3A6] dark:text-[#38D9D9]">
+          <div className="flex items-center gap-2 text-[#007F82] dark:text-[#38D9D9]">
             <Database size={20} weight="fill" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Export Database</h3>
           </div>
@@ -125,7 +125,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             data-testid="last-backup-info"
             className="text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
-            Backup terakhir: <span className="text-[#00A3A6] dark:text-[#38D9D9]">{formatLastBackupDisplay(lastBackupAt)}</span>
+            Backup terakhir: <span className="text-[#007F82] dark:text-[#38D9D9]">{formatLastBackupDisplay(lastBackupAt)}</span>
           </p>
           <Button
             title="Export ke JSON"
@@ -138,7 +138,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         </Card>
 
         <Card testID="import-card" className="p-4 flex flex-col gap-2 border-[#00A3A6]/30">
-          <div className="flex items-center gap-2 text-[#00A3A6] dark:text-[#38D9D9]">
+          <div className="flex items-center gap-2 text-[#007F82] dark:text-[#38D9D9]">
             <UploadSimple size={20} weight="fill" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Import Database</h3>
           </div>
@@ -167,7 +167,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <SectionTitle>Preview Import</SectionTitle>
             <Card testID="import-preview" className="p-4 divide-y divide-[#F3F4F6] dark:divide-[#2D3748]">
               <div className="pb-2">
-                <span className="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-[#00A3A6]/15 text-[#00A3A6] dark:text-[#38D9D9] border border-[#00A3A6]/30">
+                <span className="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-[#00A3A6]/15 text-[#007F82] dark:text-[#38D9D9] border border-[#00A3A6]/30">
                   Format: {preview.format === "rockstar_old" ? "Backup Lama (Rockstar)" : "SA Summary Export"}
                 </span>
               </div>
@@ -214,7 +214,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     onClick={() => setMode("merge")}
                     className={`min-h-[44px] py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                       mode === "merge"
-                        ? "bg-[#00A3A6] text-white border-[#00A3A6]"
+                        ? "bg-[#007F82] text-white border-[#00A3A6]"
                         : "bg-white dark:bg-[#161722] text-slate-700 dark:text-slate-300 border-slate-300 dark:border-[#282A3A]"
                     }`}
                   >
@@ -233,7 +233,7 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     Replace (Ganti Total)
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   {mode === "merge"
                     ? "Merge: data lama dipertahankan, hanya menambah yang baru."
                     : "Replace: seluruh database diganti dengan isi backup."}
@@ -258,12 +258,12 @@ export const DataScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               {logs.map((l: any) => (
                 <Card key={l.id} className="p-3 text-xs flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
+                    <p className="font-semibold text-slate-900 dark:text-white">
                       {l.source} · {l.mode}
                     </p>
-                    <p className="text-slate-400 mt-0.5">{l.summary}</p>
+                    <p className="text-slate-500 dark:text-slate-400 mt-0.5">{l.summary}</p>
                   </div>
-                  <span className="text-[11px] text-slate-400 shrink-0">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                     {displayDateTime(l.created_at.slice(0, 10), l.created_at.slice(11, 16))}
                   </span>
                 </Card>

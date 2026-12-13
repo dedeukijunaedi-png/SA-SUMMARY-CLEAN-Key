@@ -86,13 +86,13 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
         data-testid="screen-error-boundary"
         className="min-h-screen bg-[#F8FAFC] dark:bg-[#0A1118] text-slate-900 dark:text-slate-100 flex items-center justify-center px-4 pt-[calc(1.5rem+env(safe-area-inset-top,0px))] pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))]"
       >
-        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] p-5 shadow-sm flex flex-col gap-3.5">
+        <div className="w-full max-w-md rounded-xl bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] p-5 shadow-sm flex flex-col gap-3.5">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
               <WarningCircle size={22} weight="fill" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
                 {screenName ? `Layar ${screenName} bermasalah` : "Terjadi gangguan pada layar ini"}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
@@ -103,7 +103,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
           {errorMessage && (
             <div className="rounded-xl bg-slate-50 dark:bg-[#10121B] border border-slate-200/80 dark:border-[#242636] px-3 py-2">
-              <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-words leading-snug">
+              <p className="text-xs font-mono text-slate-500 dark:text-slate-400 break-words leading-snug">
                 {errorMessage}
               </p>
             </div>
@@ -126,7 +126,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               type="button"
               data-testid="error-boundary-retry"
               onClick={this.handleRetry}
-              className="min-h-[44px] px-3 py-2 rounded-xl bg-[#00A3A6] hover:bg-[#008F91] active:scale-[0.99] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs"
+              className="min-h-[44px] px-3 py-2 rounded-xl bg-[#007F82] hover:bg-[#006A6D] active:scale-[0.99] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
             >
               <ArrowClockwise size={16} weight="bold" />
               <span>Coba Lagi</span>

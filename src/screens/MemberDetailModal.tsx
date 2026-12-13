@@ -39,23 +39,23 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
           <div className="flex flex-col gap-2.5">
             <Card className="p-3.5 bg-teal-50/50 dark:bg-[#132225]/60 border-teal-500/30">
               <div className="flex items-center justify-between pb-1.5 border-b border-teal-200/50 dark:border-teal-900/40">
-                <span className="text-xs font-bold text-[#00A3A6] dark:text-[#38D9D9] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#00A3A6]" />
+                <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#007F82]" />
                   Target Dues SA
                 </span>
-                <span className="text-xs font-black text-[#00A3A6] dark:text-[#38D9D9]">
+                <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                   Akt: {summary.duesAchPct == null ? "-" : `${summary.duesAchPct.toFixed(1)}%`}
-                  <span className="text-slate-400 font-semibold ml-1.5">
+                  <span className="text-slate-500 dark:text-slate-400 font-semibold ml-1.5">
                     · Gr: {summary.duesPct == null ? "-" : `${summary.duesPct.toFixed(1)}%`}
                   </span>
                 </span>
               </div>
               <div className="flex justify-between items-baseline mt-2">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#00A3A6] dark:text-[#38D9D9] block">
+                  <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9] block">
                     Aktual (Status)
                   </span>
-                  <span className="text-xl font-black text-slate-900 dark:text-white">
+                  <span className="text-xl font-bold text-slate-900 dark:text-white">
                     {formatRupiah(summary.sales.duesAch)}
                   </span>
                   <span className="text-xs text-slate-500 block">
@@ -67,33 +67,33 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 </span>
               </div>
               <div className="my-2 flex flex-col gap-1">
-                <ProgressBar value={summary.duesAchPct} barClassName="bg-[#00A3A6]" />
+                <ProgressBar value={summary.duesAchPct} barClassName="bg-[#007F82]" />
                 <ProgressBar value={summary.duesPct} barClassName="bg-slate-400 dark:bg-slate-500" />
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                 <div className="p-2 rounded-lg bg-white/80 dark:bg-[#1E202B] border border-teal-100 dark:border-teal-950">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Target 80% Dues</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Target 80% Dues</span>
                   <p className="font-bold text-slate-800 dark:text-slate-200">{formatRupiah(summary.personalDues80)}</p>
-                  <span className="text-[11px] font-extrabold text-[#00A3A6] dark:text-[#38D9D9] mt-0.5 block">
+                  <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9] mt-0.5 block">
                     {summary.remainingDuesAchTo80 === 0
                       ? "✓ 80% Aktual Tercapai"
                       : `Akt: ${summary.unitsDuesAchTo80} unit (${formatRupiah(summary.remainingDuesAchTo80)})`}
                   </span>
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-xs text-slate-500 mt-0.5 block">
                     {summary.remainingDuesTo80 === 0
                       ? "✓ 80% Gross Tercapai"
                       : `Gross: ${summary.unitsDuesTo80} unit (${formatRupiah(summary.remainingDuesTo80)})`}
                   </span>
                 </div>
                 <div className="p-2 rounded-lg bg-white/80 dark:bg-[#1E202B] border border-teal-100 dark:border-teal-950">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Target 100% Dues</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Target 100% Dues</span>
                   <p className="font-bold text-slate-800 dark:text-slate-200">{formatRupiah(summary.personalDuesTarget)}</p>
-                  <span className="text-[11px] font-extrabold text-[#00A3A6] dark:text-[#38D9D9] mt-0.5 block">
+                  <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9] mt-0.5 block">
                     {summary.remainingDuesAchTo100 === 0
                       ? "✓ 100% Aktual Tercapai"
                       : `Akt: ${summary.unitsDuesAchTo100} unit (${formatRupiah(summary.remainingDuesAchTo100)})`}
                   </span>
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-xs text-slate-500 mt-0.5 block">
                     {summary.remainingDuesTo100 === 0
                       ? "✓ 100% Gross Tercapai"
                       : `Gross: ${summary.unitsDuesTo100} unit (${formatRupiah(summary.remainingDuesTo100)})`}
@@ -108,19 +108,19 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   <span className="w-2 h-2 rounded-full bg-purple-500" />
                   Target Private SA
                 </span>
-                <span className="text-xs font-black text-purple-600 dark:text-purple-400">
+                <span className="text-xs font-bold text-purple-600 dark:text-purple-400">
                   Akt: {summary.privAchPct == null ? "-" : `${summary.privAchPct.toFixed(1)}%`}
-                  <span className="text-slate-400 font-semibold ml-1.5">
+                  <span className="text-slate-500 dark:text-slate-400 font-semibold ml-1.5">
                     · Gr: {summary.privPct == null ? "-" : `${summary.privPct.toFixed(1)}%`}
                   </span>
                 </span>
               </div>
               <div className="flex justify-between items-baseline mt-2">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-purple-600 dark:text-purple-400 block">
+                  <span className="text-xs font-bold text-purple-600 dark:text-purple-400 block">
                     Aktual (Status)
                   </span>
-                  <span className="text-xl font-black text-slate-900 dark:text-white">
+                  <span className="text-xl font-bold text-slate-900 dark:text-white">
                     {formatRupiah(summary.sales.privAch)}
                   </span>
                   <span className="text-xs text-slate-500 block">
@@ -137,22 +137,22 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                 <div className="p-2 rounded-lg bg-white/80 dark:bg-[#1E202B] border border-purple-100 dark:border-purple-950">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Target 80% Private</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Target 80% Private</span>
                   <p className="font-bold text-slate-800 dark:text-slate-200">{formatRupiah(summary.personalPriv80)}</p>
-                  <span className="text-[10.5px] font-bold text-purple-600 dark:text-purple-400 mt-0.5 block">
+                  <span className="text-xs font-bold text-purple-600 dark:text-purple-400 mt-0.5 block">
                     {summary.remainingPrivAchTo80 === 0 ? "✓ Akt Tercapai" : `Akt: ${formatRupiah(summary.remainingPrivAchTo80)}`}
                   </span>
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-xs text-slate-500 mt-0.5 block">
                     {summary.remainingPrivTo80 === 0 ? "✓ Gr Tercapai" : `Gross: ${formatRupiah(summary.remainingPrivTo80)}`}
                   </span>
                 </div>
                 <div className="p-2 rounded-lg bg-white/80 dark:bg-[#1E202B] border border-purple-100 dark:border-purple-950">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Target 100% Private</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block font-semibold">Target 100% Private</span>
                   <p className="font-bold text-slate-800 dark:text-slate-200">{formatRupiah(summary.personalPrivTarget)}</p>
-                  <span className="text-[10.5px] font-bold text-purple-600 dark:text-purple-400 mt-0.5 block">
+                  <span className="text-xs font-bold text-purple-600 dark:text-purple-400 mt-0.5 block">
                     {summary.remainingPrivAchTo100 === 0 ? "✓ Akt Tercapai" : `Akt: ${formatRupiah(summary.remainingPrivAchTo100)}`}
                   </span>
-                  <span className="text-[10px] text-slate-500 mt-0.5 block">
+                  <span className="text-xs text-slate-500 mt-0.5 block">
                     {summary.remainingPrivTo100 === 0 ? "✓ Gr Tercapai" : `Gross: ${formatRupiah(summary.remainingPrivTo100)}`}
                   </span>
                 </div>
@@ -162,7 +162,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             <Card testID="member-achievement" className="bg-[#00A3A6]/10 dark:bg-[#00A3A6]/15 border-[#00A3A6]/30">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Achievement (Dues + Priv)</span>
-                <span className="text-xs font-black text-amber-600 dark:text-amber-400">
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
                   Akt: {summary.achPct == null ? "-" : `${summary.achPct.toFixed(1)}%`}
                   <span className="text-slate-500 font-semibold ml-1">
                     · Gr: {summary.grossPct == null ? "-" : `${summary.grossPct.toFixed(1)}%`}
@@ -170,7 +170,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 </span>
               </div>
               <div className="flex justify-between items-baseline mt-1">
-                <p className="text-2xl font-black text-slate-900 dark:text-white">
+                <p className="text-2xl font-bold text-slate-900 dark:text-white">
                   {formatRupiah(summary.sales.totalAch)}
                 </p>
                 <span className="text-xs font-semibold text-slate-500">
@@ -253,7 +253,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
         <SectionTitle>Closing Transactions ({closings.length})</SectionTitle>
         {closings.length === 0 ? (
-          <p className="text-xs text-slate-400 py-3 text-center">Belum ada closing tercatat bulan ini.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Belum ada closing tercatat bulan ini.</p>
         ) : (
           <div className="flex flex-col gap-2">
             {closings.map((c) => (

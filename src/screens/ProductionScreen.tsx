@@ -146,7 +146,7 @@ export const ProductionScreen: React.FC = () => {
             onClick={() => setActiveTab("input")}
             className={`min-h-[44px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "input"
-                ? "bg-white dark:bg-[#202230] text-[#00A3A6] dark:text-[#38D9D9] shadow-sm font-black"
+                ? "bg-white dark:bg-[#202230] text-[#007F82] dark:text-[#38D9D9] shadow-sm font-bold"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -159,7 +159,7 @@ export const ProductionScreen: React.FC = () => {
             onClick={() => setActiveTab("sa")}
             className={`min-h-[44px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "sa"
-                ? "bg-white dark:bg-[#202230] text-[#00A3A6] dark:text-[#38D9D9] shadow-sm font-black"
+                ? "bg-white dark:bg-[#202230] text-[#007F82] dark:text-[#38D9D9] shadow-sm font-bold"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
@@ -225,18 +225,18 @@ export const ProductionScreen: React.FC = () => {
 
             <SectionTitle className="mt-6">Histori Bulan Ini</SectionTitle>
             {history.length === 0 ? (
-              <p className="text-xs text-slate-400 py-3 text-center">Belum ada histori produksi bulan ini.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">Belum ada histori produksi bulan ini.</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {history.map((h) => (
                   <div
                     key={h.id}
                     data-testid={`history-${h.id}`}
-                    className="flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] shadow-2xs text-xs"
+                    className="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] text-xs"
                   >
                     <div>
                       <p className="font-bold text-slate-900 dark:text-white">{h.advisor_name}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{displayDate(h.date)}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{displayDate(h.date)}</p>
                     </div>
                     <div className="text-right text-slate-700 dark:text-slate-300 font-medium">
                       L {formatInt(h.leads)} · A {formatInt(h.appointment)} · S {formatInt(h.show)} · I {formatInt(h.interview)}
@@ -258,7 +258,7 @@ export const ProductionScreen: React.FC = () => {
 
             <SectionTitle
               action={
-                <span className="text-[11px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                   {formatInt(activeMembers.length)} SA Aktif
                 </span>
               }
@@ -298,38 +298,38 @@ export const ProductionScreen: React.FC = () => {
                             <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
                               {m.name}
                             </span>
-                            <span className="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-slate-100 text-slate-600 dark:bg-[#1E202B] dark:text-slate-300 border border-slate-200 dark:border-[#2D3748]">
+                            <span className="shrink-0 px-1.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600 dark:bg-[#1E202B] dark:text-slate-300 border border-slate-200 dark:border-[#2D3748]">
                               {m.position}
                             </span>
                           </div>
                           {isSelected && (
-                            <span className="shrink-0 text-[10px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                            <span className="shrink-0 text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                               Dipilih
                             </span>
                           )}
                         </div>
-                        <div className="grid grid-cols-4 gap-1.5 text-center text-[10.5px]">
+                        <div className="grid grid-cols-4 gap-1.5 text-center text-xs">
                           <div className="py-1 px-1.5 rounded-md bg-slate-50 dark:bg-[#1E202B] border border-slate-200/70 dark:border-[#282A3A]">
-                            <span className="text-slate-400 block text-[9.5px]">Leads</span>
-                            <span className="font-extrabold text-slate-900 dark:text-white">
+                            <span className="text-slate-500 dark:text-slate-400 block text-xs">Leads</span>
+                            <span className="font-bold text-slate-900 dark:text-white">
                               {formatInt(sum.leads)}
                             </span>
                           </div>
                           <div className="py-1 px-1.5 rounded-md bg-slate-50 dark:bg-[#1E202B] border border-slate-200/70 dark:border-[#282A3A]">
-                            <span className="text-slate-400 block text-[9.5px]">Appt</span>
-                            <span className="font-extrabold text-[#00B5B5]">
+                            <span className="text-slate-500 dark:text-slate-400 block text-xs">Appt</span>
+                            <span className="font-bold text-slate-900 dark:text-white">
                               {formatInt(sum.appointment)}
                             </span>
                           </div>
                           <div className="py-1 px-1.5 rounded-md bg-slate-50 dark:bg-[#1E202B] border border-slate-200/70 dark:border-[#282A3A]">
-                            <span className="text-slate-400 block text-[9.5px]">Show</span>
-                            <span className="font-extrabold text-[#FF6B35]">
+                            <span className="text-slate-500 dark:text-slate-400 block text-xs">Show</span>
+                            <span className="font-bold text-slate-900 dark:text-white">
                               {formatInt(sum.show)}
                             </span>
                           </div>
                           <div className="py-1 px-1.5 rounded-md bg-slate-50 dark:bg-[#1E202B] border border-slate-200/70 dark:border-[#282A3A]">
-                            <span className="text-slate-400 block text-[9.5px]">Interview</span>
-                            <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
+                            <span className="text-slate-500 dark:text-slate-400 block text-xs">Interview</span>
+                            <span className="font-bold text-slate-900 dark:text-white">
                               {formatInt(sum.interview)}
                             </span>
                           </div>
@@ -341,7 +341,7 @@ export const ProductionScreen: React.FC = () => {
 
                 <div className="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-[#282A3A] flex items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-slate-600 dark:text-slate-300">Total Tim Bulan Ini</span>
-                  <span className="font-extrabold text-[#00A3A6] dark:text-[#38D9D9]">
+                  <span className="font-bold text-[#007F82] dark:text-[#38D9D9]">
                     L {formatInt(teamMonthTotal.leads)} · A {formatInt(teamMonthTotal.appointment)} · S{" "}
                     {formatInt(teamMonthTotal.show)} · I {formatInt(teamMonthTotal.interview)}
                   </span>
@@ -360,18 +360,18 @@ export const ProductionScreen: React.FC = () => {
             <SectionTitle>Histori Daily Production per Tanggal</SectionTitle>
             {groupedByDate.length === 0 ? (
               <Card testID="sa-production-empty" className="p-4 text-center">
-                <p className="text-xs text-slate-400 dark:text-slate-500">Belum ada data produksi</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Belum ada data produksi</p>
               </Card>
             ) : (
               <div className="flex flex-col gap-2.5">
                 {groupedByDate.map((g) => (
                   <Card key={g.date} testID={`sa-history-date-${g.date}`} className="p-3.5">
                     <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-100 dark:border-[#282A3A]">
-                      <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-                        <CalendarBlank size={15} weight="bold" className="text-[#00A3A6] dark:text-[#38D9D9]" />
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                        <CalendarBlank size={15} weight="bold" className="text-[#007F82] dark:text-[#38D9D9]" />
                         <span>{displayDate(g.date)}</span>
                       </div>
-                      <span className="text-[11px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                      <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                         L {formatInt(g.subtotal.leads)} · A {formatInt(g.subtotal.appointment)} · S{" "}
                         {formatInt(g.subtotal.show)} · I {formatInt(g.subtotal.interview)}
                       </span>
@@ -387,7 +387,7 @@ export const ProductionScreen: React.FC = () => {
                           <span className="font-bold text-slate-800 dark:text-slate-200 truncate">
                             {entry.advisor_name}
                           </span>
-                          <span className="shrink-0 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                          <span className="shrink-0 text-xs font-medium text-slate-600 dark:text-slate-300">
                             L {formatInt(entry.leads)} · A {formatInt(entry.appointment)} · S{" "}
                             {formatInt(entry.show)} · I {formatInt(entry.interview)}
                           </span>

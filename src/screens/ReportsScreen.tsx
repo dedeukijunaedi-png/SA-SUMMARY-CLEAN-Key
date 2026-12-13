@@ -137,7 +137,7 @@ export const ReportsScreen: React.FC<{
             onClick={() => setActiveTab("whatsapp")}
             className={`min-h-[44px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "whatsapp"
-                ? "bg-white dark:bg-[#202230] text-emerald-600 dark:text-emerald-400 shadow-sm font-black"
+                ? "bg-white dark:bg-[#202230] text-emerald-600 dark:text-emerald-400 shadow-sm font-bold"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
             }`}
           >
@@ -149,7 +149,7 @@ export const ReportsScreen: React.FC<{
             onClick={() => setActiveTab("mtd")}
             className={`min-h-[44px] py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === "mtd"
-                ? "bg-white dark:bg-[#202230] text-[#00A3A6] dark:text-[#38D9D9] shadow-sm font-black"
+                ? "bg-white dark:bg-[#202230] text-[#007F82] dark:text-[#38D9D9] shadow-sm font-bold"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
             }`}
           >
@@ -208,14 +208,14 @@ export const ReportsScreen: React.FC<{
               <div className="flex items-center justify-between pb-2">
                 <div>
                   <span className="font-bold text-sm text-slate-900 dark:text-white">{m.name}</span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">{m.position}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400 block">{m.position}</span>
                 </div>
                 <div className="text-right">
-                  <span className="font-black text-xs text-[#00A3A6] dark:text-[#38D9D9] block">
+                  <span className="font-bold text-xs text-[#007F82] dark:text-[#38D9D9] block">
                     {m.hasTarget ? formatPercent(m.totalAch, m.personalTarget) : "—"}
                   </span>
                   {m.leadsConv != null && (
-                    <span className="text-[10px] text-slate-500 font-semibold">
+                    <span className="text-xs text-slate-500 font-semibold">
                       Conv: {m.leadsConv.toFixed(1)}%
                     </span>
                   )}
@@ -223,22 +223,22 @@ export const ReportsScreen: React.FC<{
               </div>
 
               <div className="py-2">
-                <div className="grid grid-cols-4 gap-1 text-center text-[10px]">
+                <div className="grid grid-cols-4 gap-1 text-center text-xs">
                   <div className="p-1 rounded-md bg-slate-50 dark:bg-[#161722] border border-slate-200/60 dark:border-[#2D3748]">
-                    <span className="text-slate-400 block">Appt</span>
-                    <span className="font-bold text-[#00B5B5]">{m.apptConv != null ? `${m.apptConv.toFixed(1)}%` : "—"}</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">Appt</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{m.apptConv != null ? `${m.apptConv.toFixed(1)}%` : "—"}</span>
                   </div>
                   <div className="p-1 rounded-md bg-slate-50 dark:bg-[#161722] border border-slate-200/60 dark:border-[#2D3748]">
-                    <span className="text-slate-400 block">Show</span>
-                    <span className="font-bold text-[#FF6B35]">{m.showRate != null ? `${m.showRate.toFixed(1)}%` : "—"}</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">Show</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{m.showRate != null ? `${m.showRate.toFixed(1)}%` : "—"}</span>
                   </div>
                   <div className="p-1 rounded-md bg-slate-50 dark:bg-[#161722] border border-slate-200/60 dark:border-[#2D3748]">
-                    <span className="text-slate-400 block">Int</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{m.interviewRate != null ? `${m.interviewRate.toFixed(1)}%` : "—"}</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">Int</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{m.interviewRate != null ? `${m.interviewRate.toFixed(1)}%` : "—"}</span>
                   </div>
                   <div className="p-1 rounded-md bg-slate-50 dark:bg-[#161722] border border-slate-200/60 dark:border-[#2D3748]">
-                    <span className="text-slate-400 block">Close</span>
-                    <span className="font-bold text-[#00A3A6] dark:text-[#38D9D9]">{m.closeRate != null ? `${m.closeRate.toFixed(1)}%` : "—"}</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">Close</span>
+                    <span className="font-bold text-[#007F82] dark:text-[#38D9D9]">{m.closeRate != null ? `${m.closeRate.toFixed(1)}%` : "—"}</span>
                   </div>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export const ReportsScreen: React.FC<{
             const productList = data.productBreakdown ?? [];
             if (productList.length === 0) {
               return (
-                <p className="text-xs text-slate-400 dark:text-slate-500 py-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 py-1">
                   Belum ada closing
                 </p>
               );
@@ -297,10 +297,10 @@ export const ReportsScreen: React.FC<{
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
-                            className={`shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase ${
+                            className={`shrink-0 px-1.5 py-0.5 rounded text-xs font-bold ${
                               p.kind === "PRIVATE"
                                 ? "bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60"
-                                : "bg-teal-50 text-[#00A3A6] dark:bg-teal-950/50 dark:text-[#38D9D9] border border-teal-200 dark:border-teal-800/60"
+                                : "bg-teal-50 text-[#007F82] dark:bg-teal-950/50 dark:text-[#38D9D9] border border-teal-200 dark:border-teal-800/60"
                             }`}
                           >
                             {p.kind === "PRIVATE" ? "Private" : "Dues"}
@@ -309,11 +309,11 @@ export const ReportsScreen: React.FC<{
                             {p.productName}
                           </span>
                         </div>
-                        <span className="shrink-0 text-xs font-black text-slate-900 dark:text-white">
+                        <span className="shrink-0 text-xs font-bold text-slate-900 dark:text-white">
                           {formatInt(p.quantity)} unit
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                         <span>
                           Actual: <strong className="text-emerald-600 dark:text-emerald-400">{formatInt(p.actualQty)}</strong>
                           {" · "}Delay: <strong className="text-amber-600 dark:text-amber-400">{formatInt(p.delayQty)}</strong>
@@ -326,9 +326,9 @@ export const ReportsScreen: React.FC<{
                     </div>
                   ))}
                 </div>
-                <div className="pt-2 border-t border-slate-200 dark:border-[#282A3A] flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+                <div className="pt-2 border-t border-slate-200 dark:border-[#282A3A] flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                   <span className="text-slate-600 dark:text-slate-300">Total Unit Closing</span>
-                  <span className="text-[#00A3A6] dark:text-[#38D9D9]">
+                  <span className="text-[#007F82] dark:text-[#38D9D9]">
                     {formatInt(duesTotalQty)} Dues{privTotalQty > 0 ? ` · ${formatInt(privTotalQty)} Private` : ""}
                   </span>
                 </div>
@@ -355,7 +355,7 @@ export const ReportsScreen: React.FC<{
             valueColor="#00A3A6"
           />
           {data.gap.unitBreakdownAchTo80.length > 0 && data.gap.remainingAchTo80 > 0 && (
-            <div className="py-1 px-3 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
+            <div className="py-1 px-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
               Acuan 80% Aktual: {data.gap.unitBreakdownAchTo80.map((b) => `${b.units} unit ${b.product.name}`).join(" • ")}
             </div>
           )}
@@ -368,7 +368,7 @@ export const ReportsScreen: React.FC<{
             }
           />
           {data.gap.unitBreakdownTo80.length > 0 && data.gap.remainingTo80 > 0 && (
-            <div className="py-1 px-3 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
+            <div className="py-1 px-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
               Acuan 80% Gross: {data.gap.unitBreakdownTo80.map((b) => `${b.units} unit ${b.product.name}`).join(" • ")}
             </div>
           )}
@@ -382,7 +382,7 @@ export const ReportsScreen: React.FC<{
             valueColor="#00A3A6"
           />
           {data.gap.unitBreakdownAchTo100.length > 0 && data.gap.remainingAchTo100 > 0 && (
-            <div className="py-1 px-3 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
+            <div className="py-1 px-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
               Acuan 100% Aktual: {data.gap.unitBreakdownAchTo100.map((b) => `${b.units} unit ${b.product.name}`).join(" • ")}
             </div>
           )}
@@ -395,7 +395,7 @@ export const ReportsScreen: React.FC<{
             }
           />
           {data.gap.unitBreakdownTo100.length > 0 && data.gap.remainingTo100 > 0 && (
-            <div className="py-1 px-3 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
+            <div className="py-1 px-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#161722] rounded-lg my-0.5">
               Acuan 100% Gross: {data.gap.unitBreakdownTo100.map((b) => `${b.units} unit ${b.product.name}`).join(" • ")}
             </div>
           )}
@@ -448,7 +448,7 @@ export const ReportsScreen: React.FC<{
             loading={pdfBusy}
             icon={<FilePdf size={20} weight="fill" />}
             testID="export-pdf"
-            className="w-full shadow-sm bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 font-bold border-none"
+            className="w-full font-bold"
           />
 
           <Button
@@ -486,7 +486,7 @@ export const ReportsScreen: React.FC<{
 
       {previewOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#1C1E2D] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col w-full max-w-4xl h-[90vh] overflow-hidden">
+          <div className="bg-white dark:bg-[#1C1E2D] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col w-full max-w-4xl h-[90vh] overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-[#161722] shrink-0">
               <div className="flex items-center gap-2">
                 <FilePdf size={22} weight="fill" className="text-emerald-600 dark:text-emerald-400" />
@@ -494,7 +494,7 @@ export const ReportsScreen: React.FC<{
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
                     Preview Dokumen Laporan MTD
                   </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {data.periodLabel}
                   </p>
                 </div>
@@ -523,7 +523,7 @@ export const ReportsScreen: React.FC<{
                 <button
                   type="button"
                   onClick={() => setPreviewOpen(false)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer ml-1"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer ml-1"
                   aria-label="Tutup preview"
                 >
                   <X size={20} />

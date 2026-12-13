@@ -143,14 +143,14 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
                 key={slot}
                 type="button"
                 onClick={() => handleSlotChange(slot)}
-                className={`min-h-[44px] py-2 px-1 text-xs font-black rounded-lg transition-all flex flex-col items-center justify-center cursor-pointer ${
+                className={`min-h-[44px] py-2 px-1 text-xs font-bold rounded-lg transition-all flex flex-col items-center justify-center cursor-pointer ${
                   active
-                    ? "bg-[#00A3A6] text-white shadow-md shadow-[#00A3A6]/30 scale-[1.02]"
+                    ? "bg-[#007F82] text-white shadow-md shadow-[#00A3A6]/30 scale-[1.02]"
                     : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 <span>{slot}</span>
-                <span className="text-[9px] font-medium opacity-80">
+                <span className="text-xs font-medium opacity-80">
                   {slot === "1PM" ? "Siang" : slot === "5PM" ? "Sore" : "Closing"}
                 </span>
               </button>
@@ -158,8 +158,8 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
           })}
         </div>
         <div className="flex items-center gap-1.5 mt-1.5 px-1">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#00A3A6]" />
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+          <span className="inline-block w-2 h-2 rounded-full bg-[#007F82]" />
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
             {isClosingSlot
               ? "Format Closing Malam (9/10 PM): Termasuk Production, Cancellation, COED, Dues in Bank (Month) & COED in Bank (Month)."
               : `Format Progres Siang/Sore (${selectedSlot}): Cancelation, Production, Sales Dues unit, Collection Report, & COED hari ini.`}
@@ -192,19 +192,19 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
           }}
         >
           <div className="flex items-center gap-2">
-            <SlidersHorizontal size={16} className="text-[#00A3A6]" weight="bold" />
+            <SlidersHorizontal size={16} className="text-[#007F82] dark:text-[#38D9D9]" weight="bold" />
             <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Input Manual Progres & Collection
             </span>
           </div>
-          <span className="text-[11px] font-bold text-[#00A3A6]">
+          <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
             {showManualForm ? "Tutup" : "Ubah Angka"}
           </span>
         </div>
 
         {showManualForm && (
           <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
               Production Progress
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -246,7 +246,7 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
               />
             </div>
 
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 mt-1">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1">
               Collection Report
             </span>
             <div className="grid grid-cols-3 gap-2">
@@ -278,7 +278,7 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
                 testID="wa-coll-show"
               />
             </div>
-            <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-tight italic">
+            <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight italic">
               * Angka langsung tersimpan otomatis dan memperbarui teks preview di bawah.
             </p>
           </div>
@@ -290,7 +290,7 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
           type="button"
           onClick={handleCopy}
           data-testid="wa-copy-btn"
-          className="min-h-[44px] w-full py-3 px-4 rounded-xl font-black text-sm text-white flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.98] cursor-pointer bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
+          className="min-h-[44px] w-full py-3 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.98] cursor-pointer bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
         >
           {copied ? (
             <>
@@ -322,12 +322,12 @@ export const WhatsappReportView: React.FC<Props> = ({ initialDate }) => {
             <ChatText size={16} className="text-emerald-600 dark:text-emerald-400" weight="fill" />
             <span>Format Pesan WhatsApp (Siap Kirim)</span>
           </div>
-          <span className="text-[10px] font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             Format Bold: *teks*
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#EFEAE2] dark:bg-[#111B21] border border-[#DAD3C7] dark:border-[#222E35] text-slate-900 dark:text-[#E9EDEF] shadow-inner">
+        <div className="p-3.5 rounded-xl bg-[#EFEAE2] dark:bg-[#111B21] border border-[#DAD3C7] dark:border-[#222E35] text-slate-900 dark:text-[#E9EDEF] shadow-inner">
           <pre
             data-testid="wa-preview"
             className="font-mono text-xs whitespace-pre-wrap leading-relaxed select-all selection:bg-emerald-400/30"

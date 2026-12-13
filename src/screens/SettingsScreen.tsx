@@ -67,16 +67,16 @@ export const SettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 key={key}
                 data-testid={`theme-${key}`}
                 onClick={() => setTheme(key)}
-                className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all cursor-pointer ${
+                className={`flex flex-col items-center justify-center p-4 rounded-xl border transition-all cursor-pointer ${
                   active
-                    ? "border-[#00A3A6] bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20 text-[#00A3A6] dark:text-[#38D9D9]"
+                    ? "border-[#00A3A6] bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20 text-[#007F82] dark:text-[#38D9D9]"
                     : "border-slate-200 dark:border-[#282A3A] bg-white dark:bg-[#161722] text-slate-600 dark:text-slate-400 hover:border-slate-300"
                 }`}
               >
                 <div
                   className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 ${
                     active
-                      ? "bg-[#00A3A6] text-white shadow-xs"
+                      ? "bg-[#007F82] text-white"
                       : "bg-slate-100 dark:bg-[#1E202B] text-slate-500"
                   }`}
                 >
@@ -108,8 +108,8 @@ export const SettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                       enabled
-                        ? "bg-[#00A3A6]/15 text-[#00A3A6] dark:text-[#38D9D9]"
-                        : "bg-slate-100 dark:bg-[#1E202B] text-slate-400"
+                        ? "bg-[#00A3A6]/15 text-[#007F82] dark:text-[#38D9D9]"
+                        : "bg-slate-100 dark:bg-[#1E202B] text-slate-500 dark:text-slate-400"
                     }`}
                   >
                     <BellRinging size={18} weight={enabled ? "fill" : "regular"} />
@@ -118,7 +118,7 @@ export const SettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     <p className="text-xs font-bold text-slate-900 dark:text-white">
                       Laporan {slot.id}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Setiap hari pukul {slot.timeText} waktu lokal
                     </p>
                   </div>
@@ -128,12 +128,12 @@ export const SettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                   aria-hidden="true"
                   className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
                     enabled
-                      ? "bg-[#00A3A6]"
+                      ? "bg-[#007F82]"
                       : "bg-slate-300 dark:bg-slate-600"
                   } ${busy ? "opacity-60" : ""}`}
                 >
                   <span
-                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-xs transition-transform ${
+                    className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
                       enabled ? "translate-x-5" : "translate-x-0.5"
                     }`}
                   />

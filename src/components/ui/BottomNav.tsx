@@ -28,12 +28,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onChangeTab })
               onClick={() => onChangeTab(id)}
               className={`min-h-[44px] flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer ${
                 isActive
-                  ? "text-[#00A3A6] dark:text-[#38D9D9] font-black bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20 shadow-2xs"
+                  ? "text-[#007F82] dark:text-[#38D9D9] font-bold bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium"
               }`}
             >
-              <Icon size={22} weight={isActive ? "fill" : "regular"} className={isActive ? "text-[#00A3A6] dark:text-[#38D9D9]" : ""} />
-              <span className="text-[11px] mt-1 tracking-tight leading-none">{label}</span>
+              <Icon size={22} weight={isActive ? "fill" : "regular"} className={isActive ? "text-[#007F82] dark:text-[#38D9D9]" : ""} />
+              <span className="text-xs mt-1 tracking-tight leading-none">{label}</span>
             </button>
           );
         })}

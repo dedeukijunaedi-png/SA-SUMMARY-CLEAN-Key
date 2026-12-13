@@ -90,13 +90,13 @@ export const CancellationScreen: React.FC<{ onBack: () => void }> = ({ onBack })
 
         <div className="grid grid-cols-2 gap-3">
           <Card className="p-3.5 text-center">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
+            <span className="text-2xl font-bold text-slate-900 dark:text-white">
               {formatInt(todayCount)}
             </span>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hari ini</p>
           </Card>
           <Card className="p-3.5 text-center">
-            <span className="text-2xl font-black text-[#DC2626] dark:text-[#EF4444]">
+            <span className="text-2xl font-bold text-[#DC2626] dark:text-[#EF4444]">
               {formatInt(monthTotal)}
             </span>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bulan ini</p>
@@ -126,7 +126,7 @@ export const CancellationScreen: React.FC<{ onBack: () => void }> = ({ onBack })
                   <p className="text-sm font-semibold text-slate-900 dark:text-white">
                     {e.advisor_name}
                   </p>
-                  <p className="text-xs text-slate-400 mt-0.5">{displayDate(e.date)}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{displayDate(e.date)}</p>
                 </div>
                 <span className="text-sm font-bold text-[#DC2626] dark:text-[#EF4444]">
                   {formatInt(e.qty)}×
@@ -163,7 +163,7 @@ export const CancellationScreen: React.FC<{ onBack: () => void }> = ({ onBack })
           data-testid="cancel-add-fab"
           onClick={() => setIsAdding(true)}
           aria-label="Tambah Cancellation"
-          className="w-14 h-14 rounded-full bg-[#00A3A6] hover:bg-[#008F91] text-white font-black flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
+          className="w-14 h-14 rounded-full bg-[#007F82] hover:bg-[#006A6D] text-white font-bold flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
           title="Tambah Cancellation"
         >
           <Plus size={24} weight="bold" />

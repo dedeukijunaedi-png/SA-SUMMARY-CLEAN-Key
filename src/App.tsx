@@ -80,7 +80,7 @@ function DbGate({ children }: { children: React.ReactNode }) {
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm mb-4">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 rounded-xl bg-[#00A3A6] hover:bg-[#008F91] text-white text-sm font-extrabold transition-colors cursor-pointer shadow-md shadow-[#00A3A6]/20"
+          className="px-4 py-2 rounded-xl bg-[#007F82] hover:bg-[#006A6D] text-white text-sm font-bold transition-colors cursor-pointer shadow-md shadow-[#00A3A6]/20"
         >
           Muat Ulang
         </button>
@@ -91,13 +91,10 @@ function DbGate({ children }: { children: React.ReactNode }) {
   if (!ready) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-[#F8FAFC] dark:bg-[#0A1118] gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-white dark:bg-[#162032] p-2 flex items-center justify-center shadow-lg border border-slate-200 dark:border-slate-800 animate-pulse">
-          <img src="/rockstar-logo-trimmed.png" alt="Rockstar Academy" className="w-full h-full object-contain" />
-        </div>
         <div className="flex items-center gap-2">
-          <Spinner size={18} className="animate-spin text-[#00A3A6]" />
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
-            Memuat Rockstar Academy SA Summary...
+          <Spinner size={18} className="animate-spin text-[#007F82] dark:text-[#38D9D9]" />
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            Memuat SA SUMMARY...
           </p>
         </div>
       </div>

@@ -152,7 +152,7 @@ export const MoreScreen: React.FC = () => {
       <main className="max-w-md mx-auto w-full px-4 pt-3 flex flex-col gap-4">
         {groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF] px-1">
+            <h3 className="text-xs font-bold text-[#6B7280] dark:text-[#9CA3AF] px-1">
               {g.title}
             </h3>
             <Card className="p-0 overflow-hidden divide-y divide-slate-100 dark:divide-[#282A3A]">
@@ -166,7 +166,7 @@ export const MoreScreen: React.FC = () => {
                     onClick={() => setSubView(it.view)}
                     className="min-h-[44px] w-full flex items-center gap-3.5 p-3.5 hover:bg-slate-50 dark:hover:bg-[#1E202B]/60 transition-colors text-left cursor-pointer"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20 text-[#00A3A6] dark:text-[#38D9D9] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#00A3A6]/15 dark:bg-[#00A3A6]/20 text-[#007F82] dark:text-[#38D9D9] flex items-center justify-center shrink-0">
                       <IconComponent size={22} weight="fill" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -177,7 +177,7 @@ export const MoreScreen: React.FC = () => {
                         {it.sub}
                       </p>
                     </div>
-                    <CaretRight size={18} className="text-slate-400 shrink-0" />
+                    <CaretRight size={18} className="text-slate-500 dark:text-slate-400 shrink-0" />
                   </button>
                 );
               })}

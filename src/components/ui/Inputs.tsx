@@ -41,10 +41,10 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    "min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-xs active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+    "min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
   const variants = {
     primary:
-      "bg-[#00A3A6] hover:bg-[#008F91] text-white font-extrabold shadow-sm shadow-[#00A3A6]/25 dark:bg-[#00A3A6] dark:hover:bg-[#008F91] dark:text-white",
+      "bg-[#007F82] hover:bg-[#006A6D] text-white font-bold shadow-sm shadow-[#00A3A6]/25 dark:bg-[#00A3A6] dark:hover:bg-[#006A6D] dark:text-white",
     secondary:
       "bg-slate-100 hover:bg-slate-200 text-slate-900 dark:bg-[#1E202B] dark:hover:bg-[#282A3A] dark:text-white border border-slate-200 dark:border-[#282A3A]",
     ghost:
@@ -86,7 +86,7 @@ export const MonthNavigator: React.FC<{
 
   return (
     <div
-      className={`flex items-center justify-between bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] rounded-2xl px-1.5 py-1 shadow-xs ${className}`}
+      className={`flex items-center justify-between bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] rounded-xl px-1.5 py-1 ${className}`}
     >
       <button
         type="button"
@@ -97,8 +97,8 @@ export const MonthNavigator: React.FC<{
         <CaretLeft size={18} weight="bold" />
       </button>
 
-      <div className="flex items-center gap-1.5 font-extrabold text-sm text-slate-900 dark:text-white">
-        <Calendar size={16} className="text-[#00A3A6] dark:text-[#38D9D9]" weight="fill" />
+      <div className="flex items-center gap-1.5 font-bold text-sm text-slate-900 dark:text-white">
+        <Calendar size={16} className="text-[#007F82] dark:text-[#38D9D9]" weight="fill" />
         <span>{monthLabel(year, month)}</span>
       </div>
 
@@ -282,7 +282,7 @@ export const Stepper: React.FC<{
   return (
     <div
       data-testid={testID}
-      className={`inline-flex items-center border border-slate-200 dark:border-[#282A3A] bg-white dark:bg-[#161722] rounded-xl overflow-hidden shadow-2xs ${className}`}
+      className={`inline-flex items-center border border-slate-200 dark:border-[#282A3A] bg-white dark:bg-[#161722] rounded-xl overflow-hidden ${className}`}
     >
       <button
         type="button"
@@ -355,12 +355,12 @@ export const Switch: React.FC<{
     >
       <span
         className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-          checked ? "bg-[#00A3A6]" : "bg-slate-300 dark:bg-slate-700"
+          checked ? "bg-[#007F82]" : "bg-slate-300 dark:bg-slate-700"
         }`}
       >
         <span
           className={`pointer-events-none inline-block h-5 w-5 transform rounded-full ${
-            checked ? "bg-white translate-x-5 shadow-xs" : "bg-white translate-x-0 shadow-xs"
+            checked ? "bg-white translate-x-5" : "bg-white translate-x-0"
           } ring-0 transition duration-200 ease-in-out`}
         />
       </span>

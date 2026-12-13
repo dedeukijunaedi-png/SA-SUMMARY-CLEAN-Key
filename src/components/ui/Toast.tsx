@@ -124,13 +124,13 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? "bg-white dark:bg-[#161722] text-[#DC2626] dark:text-[#EF4444] border-slate-200 dark:border-[#282A3A]"
                 : t.type === "warning"
                 ? "bg-white dark:bg-[#161722] text-[#D97706] dark:text-[#FBBF24] border-slate-200 dark:border-[#282A3A]"
-                : "bg-white dark:bg-[#161722] text-[#00A3A6] dark:text-[#38D9D9] border-[#00A3A6]/30"
+                : "bg-white dark:bg-[#161722] text-[#007F82] dark:text-[#38D9D9] border-[#00A3A6]/30"
             }`}
           >
             {t.type === "success" && <CheckCircle size={20} weight="fill" className="shrink-0 text-[#16A34A] dark:text-[#22C55E]" />}
             {t.type === "error" && <WarningCircle size={20} weight="fill" className="shrink-0 text-[#DC2626] dark:text-[#EF4444]" />}
             {t.type === "warning" && <WarningCircle size={20} weight="fill" className="shrink-0 text-[#D97706] dark:text-[#FBBF24]" />}
-            {t.type === "info" && <Info size={20} weight="fill" className="shrink-0 text-[#00A3A6] dark:text-[#38D9D9]" />}
+            {t.type === "info" && <Info size={20} weight="fill" className="shrink-0 text-[#007F82] dark:text-[#38D9D9]" />}
             <span className="flex-1 text-slate-800 dark:text-slate-100">{t.message}</span>
             {t.action && (
               <button
@@ -141,7 +141,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                   dismissToast(t.id);
                   act?.onClick();
                 }}
-                className="min-h-[44px] px-3 rounded-lg text-xs font-black uppercase tracking-wider text-[#00A3A6] dark:text-[#38D9D9] hover:bg-[#00A3A6]/10 active:scale-95 transition-all cursor-pointer shrink-0 flex items-center justify-center"
+                className="min-h-[44px] px-3 rounded-lg text-xs font-bold text-[#007F82] dark:text-[#38D9D9] hover:bg-[#00A3A6]/10 active:scale-95 transition-all cursor-pointer shrink-0 flex items-center justify-center"
               >
                 {t.action.label}
               </button>
@@ -150,7 +150,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               type="button"
               onClick={() => dismissToast(t.id)}
               aria-label="Tutup notifikasi"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer shrink-0"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg cursor-pointer shrink-0"
             >
               <X size={16} />
             </button>
@@ -164,7 +164,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in"
         >
-          <div className="bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+          <div className="bg-white dark:bg-[#161722] border border-slate-200 dark:border-[#282A3A] rounded-xl p-6 max-w-sm w-full shadow-2xl">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               {confirmDialog.options.title}
             </h3>
@@ -187,7 +187,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition-colors cursor-pointer ${
                   confirmDialog.options.destructive
                     ? "bg-[#DC2626] hover:bg-[#b91c1c] text-white"
-                    : "bg-[#00A3A6] hover:bg-[#008F91] text-white font-extrabold"
+                    : "bg-[#007F82] hover:bg-[#006A6D] text-white font-bold"
                 }`}
               >
                 {confirmDialog.options.confirmText ?? "Ya, Lanjutkan"}

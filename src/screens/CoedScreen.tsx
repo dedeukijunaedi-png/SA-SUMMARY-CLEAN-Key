@@ -94,14 +94,14 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       <main className="max-w-md mx-auto w-full px-4 pt-3 flex flex-col gap-3">
         <MonthNavigator year={year} month={month} onChange={(y, m) => setYM({ year: y, month: m })} />
 
-        <div className="bg-gradient-to-r from-teal-500/15 to-emerald-500/10 border border-teal-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+        <div className="bg-[#00A3A6]/10 border border-[#00A3A6]/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-xs shadow-teal-500/30">
+            <div className="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-teal-500/30">
               <Lightning size={20} weight="fill" />
             </div>
             <div>
               <p className="text-xs font-bold text-slate-900 dark:text-white">Input Cepat Semua COED</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Isi langsung 4 kategori COED dalam satu tanggal
               </p>
             </div>
@@ -110,7 +110,7 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             type="button"
             data-testid="coed-batch-open-btn"
             onClick={() => openBatch()}
-            className="min-h-[44px] px-3 py-2 rounded-xl bg-[#00A3A6] hover:bg-[#008F91] text-white text-xs font-bold shrink-0 shadow-xs active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+            className="min-h-[44px] px-3 py-2 rounded-xl bg-[#007F82] hover:bg-[#006A6D] text-white text-xs font-bold shrink-0 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
           >
             <Plus size={14} weight="bold" />
             <span>Input Semua</span>
@@ -124,7 +124,7 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           ))}
           <div className="flex items-center justify-between py-2.5 font-bold text-sm">
             <span className="text-slate-900 dark:text-white">COED Total</span>
-            <span className="text-[#00A3A6] dark:text-[#38D9D9] font-black">{formatRupiah(totals.total)}</span>
+            <span className="text-[#007F82] dark:text-[#38D9D9] font-bold">{formatRupiah(totals.total)}</span>
           </div>
         </Card>
 
@@ -133,7 +133,7 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           <button
             type="button"
             onClick={() => setIsAddingSingle(true)}
-            className="min-h-[44px] px-2 inline-flex items-center text-xs text-[#00A3A6] dark:text-[#38D9D9] font-semibold hover:underline cursor-pointer"
+            className="min-h-[44px] px-2 inline-flex items-center text-xs text-[#007F82] dark:text-[#38D9D9] font-semibold hover:underline cursor-pointer"
           >
             + Entri Satuan
           </button>
@@ -153,11 +153,11 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     {catLabel(e.category)}
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-slate-400">{displayDate(e.date)}</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">{displayDate(e.date)}</span>
                     <button
                       type="button"
                       onClick={() => openBatch(e.date)}
-                      className="min-h-[44px] px-1.5 inline-flex items-center text-[10px] text-teal-600 dark:text-teal-400 hover:underline cursor-pointer font-medium"
+                      className="min-h-[44px] px-1.5 inline-flex items-center text-xs text-teal-600 dark:text-teal-400 hover:underline cursor-pointer font-medium"
                       title="Buka semua kategori pada tanggal ini"
                     >
                       (Edit Tanggal Ini)
@@ -201,7 +201,7 @@ export const CoedScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           data-testid="coed-add-fab"
           onClick={() => openBatch()}
           aria-label="Input COED"
-          className="w-14 h-14 rounded-full bg-[#00A3A6] hover:bg-[#008F91] text-white font-black flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
+          className="w-14 h-14 rounded-full bg-[#007F82] hover:bg-[#006A6D] text-white font-bold flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
           title="Input COED"
         >
           <Plus size={24} weight="bold" />
@@ -322,14 +322,14 @@ function CoedBatchModal({
             return (
               <div
                 key={cat.key}
-                className="p-3 rounded-xl border border-slate-200/80 dark:border-[#2D3748] bg-white dark:bg-[#15171E] flex flex-col gap-1.5 shadow-2xs"
+                className="p-3 rounded-xl border border-slate-200/80 dark:border-[#2D3748] bg-white dark:bg-[#15171E] flex flex-col gap-1.5"
               >
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-900 dark:text-white">
                     {cat.label}
                   </label>
                   {val > 0 && (
-                    <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400">
+                    <span className="text-xs font-bold text-teal-600 dark:text-teal-400">
                       {formatRupiah(val)}
                     </span>
                   )}
@@ -351,16 +351,16 @@ function CoedBatchModal({
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 block">
               Total COED Tanggal Ini
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               {displayDate(date)}
             </span>
           </div>
-          <span className="text-base font-black text-[#00A3A6] dark:text-[#38D9D9]">
+          <span className="text-base font-bold text-[#007F82] dark:text-[#38D9D9]">
             {formatRupiah(totalForDate)}
           </span>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
           <span>Kategori nominal 0 akan diabaikan</span>
           <button
             type="button"

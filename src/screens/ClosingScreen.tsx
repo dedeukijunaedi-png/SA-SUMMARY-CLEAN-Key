@@ -174,39 +174,39 @@ export const ClosingScreen: React.FC = () => {
         <Card testID="closing-summary" className="grid grid-cols-2 gap-3 p-3 border-[#00A3A6]/30">
           <div className="p-2.5 rounded-xl bg-teal-50/60 dark:bg-[#132225]/60 border border-teal-200/70 dark:border-teal-900/50">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#00A3A6] dark:text-[#38D9D9]">
+              <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                 Dues Membership
               </span>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {duesUnits} unit
               </span>
             </div>
             <div className="flex flex-col gap-0.5">
               <div>
-                <span className="text-[10px] text-slate-400 block">Gross</span>
-                <p className="text-sm font-extrabold text-slate-900 dark:text-white">{formatRupiah(duesGross)}</p>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Gross</span>
+                <p className="text-sm font-bold text-slate-900 dark:text-white">{formatRupiah(duesGross)}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 block">Achievement (Aktual)</span>
-                <p className="text-sm font-black text-[#00A3A6] dark:text-[#38D9D9]">{formatRupiah(duesAch)}</p>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Achievement (Aktual)</span>
+                <p className="text-sm font-bold text-[#007F82] dark:text-[#38D9D9]">{formatRupiah(duesAch)}</p>
               </div>
             </div>
           </div>
 
           <div className="p-2.5 rounded-xl bg-purple-50/60 dark:bg-[#1F172C]/60 border border-purple-200/70 dark:border-purple-900/50">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400">
+              <span className="text-xs font-bold text-purple-600 dark:text-purple-400">
                 Private Class
               </span>
             </div>
             <div className="flex flex-col gap-0.5">
               <div>
-                <span className="text-[10px] text-slate-400 block">Gross</span>
-                <p className="text-sm font-extrabold text-slate-900 dark:text-white">{formatRupiah(privGross)}</p>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Gross</span>
+                <p className="text-sm font-bold text-slate-900 dark:text-white">{formatRupiah(privGross)}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 block">Achievement (Aktual)</span>
-                <p className="text-sm font-black text-purple-600 dark:text-purple-400">{formatRupiah(privAch)}</p>
+                <span className="text-xs text-slate-500 dark:text-slate-400 block">Achievement (Aktual)</span>
+                <p className="text-sm font-bold text-purple-600 dark:text-purple-400">{formatRupiah(privAch)}</p>
               </div>
             </div>
           </div>
@@ -215,15 +215,15 @@ export const ClosingScreen: React.FC = () => {
         <Card testID="closing-product-chart" className="p-3.5">
           <div className="flex items-center justify-between gap-2 mb-2">
             <div className="flex items-center gap-1.5">
-              <ChartBar size={16} weight="fill" className="text-[#00A3A6] dark:text-[#38D9D9]" />
-              <span className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              <ChartBar size={16} weight="fill" className="text-[#007F82] dark:text-[#38D9D9]" />
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 Grafik Distribusi Produk
               </span>
             </div>
             {chartData.length > 0 && (
-              <div className="flex items-center gap-2.5 text-[10.5px] font-bold">
+              <div className="flex items-center gap-2.5 text-xs font-bold">
                 <span className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300">
-                  <span className="w-2.5 h-2.5 rounded-xs inline-block bg-[#00A3A6]" />
+                  <span className="w-2.5 h-2.5 rounded-xs inline-block bg-[#007F82]" />
                   Dues
                 </span>
                 <span className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300">
@@ -235,7 +235,7 @@ export const ClosingScreen: React.FC = () => {
           </div>
 
           {chartData.length === 0 ? (
-            <p className="text-xs text-slate-400 dark:text-slate-500 py-1">Belum ada closing</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 py-1">Belum ada closing</p>
           ) : (
             <div className="w-full" style={{ height: `${chartHeight}px` }}>
               <ResponsiveContainer width="100%" height="100%">
@@ -282,13 +282,13 @@ export const ClosingScreen: React.FC = () => {
                             />
                             <span className="break-words">{d.productName}</span>
                           </div>
-                          <p className={`text-[10.5px] font-semibold mb-1 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                          <p className={`text-xs font-semibold mb-1 ${isDark ? "text-slate-500 dark:text-slate-400" : "text-slate-500"}`}>
                             Kategori: {d.kindLabel}
                           </p>
-                          <div className="flex flex-col gap-0.5 text-[11px]">
+                          <div className="flex flex-col gap-0.5 text-xs">
                             <div className="flex justify-between gap-3">
                               <span className={isDark ? "text-slate-300" : "text-slate-600"}>Total Jumlah:</span>
-                              <span className="font-black">{formatInt(d.quantity)} unit</span>
+                              <span className="font-bold">{formatInt(d.quantity)} unit</span>
                             </div>
                             <div className="flex justify-between gap-3">
                               <span className={isDark ? "text-slate-300" : "text-slate-600"}>Actual / Delay / Decom:</span>
@@ -298,7 +298,7 @@ export const ClosingScreen: React.FC = () => {
                             </div>
                             <div className="flex justify-between gap-3">
                               <span className={isDark ? "text-slate-300" : "text-slate-600"}>Achievement:</span>
-                              <span className="font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                              <span className="font-bold text-[#007F82] dark:text-[#38D9D9]">
                                 {formatRupiah(d.achievementRevenue)}
                               </span>
                             </div>
@@ -323,18 +323,18 @@ export const ClosingScreen: React.FC = () => {
 
         <Card testID="closing-product-summary" className="p-3.5">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
               Daftar Produk Closing
             </span>
             {productBreakdown.length > 0 && (
-              <span className="text-[11px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+              <span className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                 {formatInt(duesUnits)} Dues{privUnits > 0 ? ` · ${formatInt(privUnits)} Private` : ""}
               </span>
             )}
           </div>
 
           {productBreakdown.length === 0 ? (
-            <p className="text-xs text-slate-400 dark:text-slate-500 py-1">Belum ada closing</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 py-1">Belum ada closing</p>
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-[#282A3A]">
               {productBreakdown.map((p) => (
@@ -342,10 +342,10 @@ export const ClosingScreen: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span
-                        className={`shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase ${
+                        className={`shrink-0 px-1.5 py-0.5 rounded text-xs font-bold ${
                           p.kind === "PRIVATE"
                             ? "bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60"
-                            : "bg-teal-50 text-[#00A3A6] dark:bg-teal-950/50 dark:text-[#38D9D9] border border-teal-200 dark:border-teal-800/60"
+                            : "bg-teal-50 text-[#007F82] dark:bg-teal-950/50 dark:text-[#38D9D9] border border-teal-200 dark:border-teal-800/60"
                         }`}
                       >
                         {p.kind === "PRIVATE" ? "Private" : "Dues"}
@@ -354,11 +354,11 @@ export const ClosingScreen: React.FC = () => {
                         {p.productName}
                       </span>
                     </div>
-                    <span className="shrink-0 text-xs font-black text-slate-900 dark:text-white">
+                    <span className="shrink-0 text-xs font-bold text-slate-900 dark:text-white">
                       {formatInt(p.quantity)} unit
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-[10.5px] text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span>
                       Actual: <strong className="text-emerald-600 dark:text-emerald-400">{formatInt(p.actualQty)}</strong>
                       {" · "}Delay: <strong className="text-amber-600 dark:text-amber-400">{formatInt(p.delayQty)}</strong>
@@ -402,7 +402,7 @@ export const ClosingScreen: React.FC = () => {
                       <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                         {c.advisor_name}
                       </h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {displayDateTime(c.date, c.time)} · {c.type.replace("_", " + ")}
                       </p>
                     </div>
@@ -412,7 +412,7 @@ export const ClosingScreen: React.FC = () => {
                           <p className="text-xs font-bold text-slate-900 dark:text-white">
                             Dues: {formatRupiah(cDuesGross)}
                           </p>
-                          <p className="text-[10.5px] font-bold text-[#00A3A6] dark:text-[#38D9D9]">
+                          <p className="text-xs font-bold text-[#007F82] dark:text-[#38D9D9]">
                             Ach {formatRupiah(cDuesAch)}
                           </p>
                         </div>
@@ -422,7 +422,7 @@ export const ClosingScreen: React.FC = () => {
                           <p className="text-xs font-bold text-slate-900 dark:text-white">
                             Priv: {formatRupiah(cPrivGross)}
                           </p>
-                          <p className="text-[10.5px] font-bold text-purple-600 dark:text-purple-400">
+                          <p className="text-xs font-bold text-purple-600 dark:text-purple-400">
                             Ach {formatRupiah(cPrivAch)}
                           </p>
                         </div>
@@ -444,7 +444,7 @@ export const ClosingScreen: React.FC = () => {
 
                   <div className="flex items-center justify-between pt-1 text-xs">
                     {c.notes ? (
-                      <span className="text-slate-400 italic text-[11px] truncate max-w-[200px]">
+                      <span className="text-slate-500 dark:text-slate-400 italic text-xs truncate max-w-[200px]">
                         "{c.notes}"
                       </span>
                     ) : <span />}
@@ -471,7 +471,7 @@ export const ClosingScreen: React.FC = () => {
           data-testid="closing-add-fab"
           onClick={() => setIsAdding(true)}
           aria-label="Tambah Closing Baru"
-          className="w-14 h-14 rounded-full bg-[#00A3A6] hover:bg-[#008F91] text-white font-black flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
+          className="w-14 h-14 rounded-full bg-[#007F82] hover:bg-[#006A6D] text-white font-bold flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
           title="Tambah Closing Baru"
         >
           <Plus size={24} weight="bold" />

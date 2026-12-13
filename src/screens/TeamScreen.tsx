@@ -31,7 +31,7 @@ export const TeamScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="flex-1">
               <h4
                 className={`text-sm font-bold ${
-                  m.active === 1 ? "text-slate-900 dark:text-white" : "text-slate-400 dark:text-slate-500"
+                  m.active === 1 ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {m.name}
@@ -45,7 +45,7 @@ export const TeamScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               data-testid={`team-edit-${m.id}`}
               onClick={() => setEditing(m)}
               aria-label="Edit anggota"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#00A3A6]/15 text-[#00A3A6] dark:text-[#38D9D9] hover:opacity-80 transition-opacity cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#00A3A6]/15 text-[#007F82] dark:text-[#38D9D9] hover:opacity-80 transition-opacity cursor-pointer"
             >
               <PencilSimple size={16} />
             </button>
@@ -57,7 +57,7 @@ export const TeamScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           </Card>
         ))}
 
-        <p className="text-xs text-slate-400 dark:text-slate-500 px-1 mt-2 leading-relaxed">
+        <p className="text-xs text-slate-500 dark:text-slate-400 px-1 mt-2 leading-relaxed">
           Anggota nonaktif tidak muncul pada input harian baru, namun histori datanya tetap tersimpan.
         </p>
       </main>
@@ -68,7 +68,7 @@ export const TeamScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           data-testid="team-add-fab"
           onClick={() => setIsAdding(true)}
           aria-label="Tambah Anggota Baru"
-          className="w-14 h-14 rounded-full bg-[#00A3A6] hover:bg-[#008F91] text-white font-black flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
+          className="w-14 h-14 rounded-full bg-[#007F82] hover:bg-[#006A6D] text-white font-bold flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
           title="Tambah Anggota Baru"
         >
           <Plus size={24} weight="bold" />
@@ -152,7 +152,7 @@ function MemberEditor({
             <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
               Memiliki target pribadi
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Manager biasanya tidak memiliki target pribadi
             </p>
           </div>

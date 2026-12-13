@@ -35,7 +35,7 @@ export const ProductsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     <>
       <SectionTitle className="mt-4">{title}</SectionTitle>
       {list.length === 0 ? (
-        <p className="text-xs text-slate-400 py-2">Belum ada produk.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400 py-2">Belum ada produk.</p>
       ) : (
         <div className="flex flex-col gap-2">
           {list.map((p) => (
@@ -43,7 +43,7 @@ export const ProductsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               <div className="flex-1">
                 <p
                   className={`text-sm font-bold ${
-                    p.active === 1 ? "text-slate-900 dark:text-white" : "text-slate-400 dark:text-slate-500"
+                    p.active === 1 ? "text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400"
                   }`}
                 >
                   {p.name}
@@ -58,7 +58,7 @@ export const ProductsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 data-testid={`product-edit-${p.id}`}
                 onClick={() => setEditing(p)}
                 aria-label="Edit produk"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#00A3A6]/15 text-[#00A3A6] dark:text-[#38D9D9] hover:opacity-80 transition-opacity cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#00A3A6]/15 text-[#007F82] dark:text-[#38D9D9] hover:opacity-80 transition-opacity cursor-pointer"
               >
                 <PencilSimple size={16} />
               </button>
@@ -89,7 +89,7 @@ export const ProductsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           data-testid="product-add-fab"
           onClick={() => setIsAdding(true)}
           aria-label="Tambah Produk Baru"
-          className="w-14 h-14 rounded-full bg-[#00A3A6] hover:bg-[#008F91] text-white font-black flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
+          className="w-14 h-14 rounded-full bg-[#007F82] hover:bg-[#006A6D] text-white font-bold flex items-center justify-center shadow-lg shadow-[#00A3A6]/30 active:scale-95 transition-all cursor-pointer"
           title="Tambah Produk Baru"
         >
           <Plus size={24} weight="bold" />
